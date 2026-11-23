@@ -20,7 +20,7 @@
         "show-special": true,
         "special-visible-only": true,
         "format-icons": {
-        //  "1": "",
+        //  "0": "",
         //  "2": "",
         //  "3": "",
           "scratchpad": "Scratchpad"
@@ -60,6 +60,7 @@
         "tooltip-format-ethernet": "{ifname} ",
         "tooltip-format-disconnected": "󰖪",
         "max-length": 50,
+        "on-click": "nmtui"
         //"on-click": "exec nmrs"
     },
 

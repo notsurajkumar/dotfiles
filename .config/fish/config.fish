@@ -54,6 +54,8 @@ alias dev="cd /mnt/E/Code/"
 alias tools="bash /home/rudra/scripts/tools-selector/new.sh"
 alias ntools="bash /home/rudra/scripts/new-tools-selector/tools.sh"
 alias todo="nvim ~/notes/todo.md"
+alias qtodo="nvim ~/notes/quickshell.md"
+alias todoq="nvim ~/notes/quickshell.md"
 alias database="nvim ~/notes/database.md"
 alias links="nvim ~/scripts/bookmarks-manager/links.md"
 alias sites="nvim ~/scripts/bookmarks-manager/links.md"
@@ -105,3 +107,5 @@ alias dotfiles "git --git-dir=$HOME/tmp/dotfiles/.cfg/ --work-tree=$HOME"
 function reload-config --on-variable _reload_signal
     exec fish
 end
+
+fish_add_path /home/rudra/.spicetify

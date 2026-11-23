@@ -13,7 +13,7 @@ wall=$(find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name
 
 
 
-awww img "$wall" --transition-type grow --transition-duration 2
+awww img "$wall" --transition-type fade --transition-duration 2 
 asus=$(awww query | rev | cut -d : -f1 | rev)
 cp $asus /home/rudra/Pictures/bin/current
 wallust run -s "$wall" && killall waybar && waybar & disown

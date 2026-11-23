@@ -1,22 +1,22 @@
 * {
-    background: #060400;
-    foreground: #FFDB5A;
+    background: #010101;
+    foreground: #E9E8E8;
 
-    color0: #080501;
-    color1: #261005;
-    color2: #2A130F;
-    color3: #5A512F;
-    color4: #69663F;
-    color5: #2E4984;
-    color6: #D24F0E;
-    color7: #FFD353;
+    color0: #010102;
+    color1: #151514;
+    color2: #292828;
+    color3: #606060;
+    color4: #706F6F;
+    color5: #9B9A9A;
+    color6: #CACACA;
+    color7: #E1E1E0;
 
-    color8: #BC8600;
-    color9: #261005;
-    color10: #2A130F;
-    color11: #5A512F;
-    color12: #69663F;
-    color13: #2E4984;
-    color14: #D24F0E;
-    color15: #F7E1A0;
+    color8: #929292;
+    color9: #151514;
+    color10: #292828;
+    color11: #606060;
+    color12: #706F6F;
+    color13: #9B9A9A;
+    color14: #CACACA;
+    color15: #E8E7E7;
 }

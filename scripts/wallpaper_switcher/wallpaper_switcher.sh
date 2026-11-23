@@ -25,7 +25,7 @@ SELECTED=$(printf "$ROFI_INPUT" | rofi -dmenu -i -p "Select Wallpaper  " \
 # 5. If an image is selected, apply it using awww (fixed 'awww' typo to 'swww')
 if [ -n "$SELECTED" ]; then
   pehla=$(find $WALLPAPER_DIR -name "$SELECTED")
-  awww img "$pehla" --transition-type grow --transition-duration 2
+  awww img "$pehla" --transition-type fade --transition-duration 2 
   asus=$(awww query | rev | cut -d : -f1 | rev)
   cp $asus /home/rudra/Pictures/bin/current
 

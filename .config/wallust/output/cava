@@ -9,11 +9,11 @@ bar_spacing = 1
 gradient = 1
 
 # Updated wallust dynamic color variables (double braces):
-gradient_color_1 = '#261005'
-gradient_color_2 = '#2A130F'
-gradient_color_3 = '#5A512F'
-gradient_color_4 = '#69663F'
-gradient_color_5 = '#2E4984'
-gradient_color_6 = '#D24F0E'
-gradient_color_7 = '#FFD353'
-gradient_color_8 = '#BC8600'
+gradient_color_1 = '#151514'
+gradient_color_2 = '#292828'
+gradient_color_3 = '#606060'
+gradient_color_4 = '#706F6F'
+gradient_color_5 = '#9B9A9A'
+gradient_color_6 = '#CACACA'
+gradient_color_7 = '#E1E1E0'
+gradient_color_8 = '#929292'
