@@ -1,0 +1,13 @@
+@define-color bg #19120c;
+@define-color bg_elevated #261e18;
+@define-color bg_pill #312822;
+@define-color fg #efe0d5;
+@define-color fg_muted #d5c3b6;
+@define-color accent #feb877;
+@define-color on_accent #4b2700;
+@define-color secondary #e2c0a5;
+@define-color on_secondary #412c19;
+@define-color tertiary #c2cb98;
+@define-color border #51443a;
+@define-color urgent #ffb4ab;
+@define-color on_urgent #690005;

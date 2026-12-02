@@ -10,12 +10,12 @@ if [ ! -d "$WALLPAPER_DIR" ]; then
 fi
 
 # 3. Generate the rofi input with embedded icon paths
-# This loops through the files and formats each line as: Name\0icon\x1f/full/path/to/file
 ROFI_INPUT=""
 while IFS= read -r file; do
     name=$(basename "$file")
     ROFI_INPUT+="${name}\0icon\x1f${file}\n"
 done < <(find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.gif" \) | sort)
+
 
 # 4. Pass the formatted list to rofi
 SELECTED=$(printf "$ROFI_INPUT" | rofi -dmenu -i -p "Select Wallpaper  " \
@@ -30,5 +30,5 @@ if [ -n "$SELECTED" ]; then
   cp $asus /home/rudra/Pictures/bin/current
 
   wallpaper_dir=$(awww query | rev | cut -d ":" -f1 | rev | awk '{print $1}')
-  wallust run -s $wallpaper_dir && killall waybar && waybar & disown
+  bash ~/scripts/wallpaper_switcher/wallpaper_matugen.sh
 fi

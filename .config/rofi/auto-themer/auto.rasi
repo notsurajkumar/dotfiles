@@ -1,9 +1,9 @@
-@import "/home/rudra/.config/wallust/output/colors.rasi"
+@import "/home/rudra/.config/matugen/output/colors.rasi"
 *{
   bg-out : #fcfcfc;
   bg-in : #fcfcfc;
-  bg-selected : @foreground; 
-  active-font : @background; 
+  bg-selected : @accent; 
+  active-font : @bg; 
   inactive-font : #4c4d52; 
   faded-font : #9fa2b2;
 }

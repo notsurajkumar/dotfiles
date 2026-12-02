@@ -51,7 +51,6 @@ hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 
 -- wallpaper switcher
 hl.bind("SUPER + W", hl.dsp.exec_cmd("bash /home/rudra/scripts/wallpaper_switcher/wallpaper_switcher.sh"))
-hl.bind("CTRL + SUPER + W", hl.dsp.exec_cmd("bash /home/rudra/scripts/wallpaper_switcher/new.sh"))
 
 -- rofi launcher
 hl.bind("CTRL + space", hl.dsp.exec_cmd("rofi -show drun"))
