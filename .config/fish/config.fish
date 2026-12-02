@@ -86,6 +86,16 @@ alias poweredit="nvim ~/.local/bin/battery-extreme"
 alias powersaver="sudo ~/.local/bin/battery-extreme"
 alias powercheck="cat /sys/devices/system/cpu/intel_pstate/{min_perf_pct,max_perf_pct,no_turbo} && cat /sys/firmware/acpi/platform_profile"
 
+function obsstat
+    git -C ~/Documents/obsidian-vaults/ status
+end
+
+function obsbkp
+    git -C ~/Documents/obsidian-vaults/ add .
+    and git -C ~/Documents/obsidian-vaults/ commit -m "updated"
+    and git -C ~/Documents/obsidian-vaults/ push
+end
+
 
 
 

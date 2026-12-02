@@ -47,12 +47,13 @@ window#waybar {
 #battery,
 #bluetooth,
 #network,
+#reminder,
 #cpu,
 #custom.reminder,
 #memory,
 #volume {
   border-radius: 8px;
-  padding: 5px 8px;
+  padding: 5px 5px;
   background: transparent;
   margin: 5px 10px 5px 0px;
 }
