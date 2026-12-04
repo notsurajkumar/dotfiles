@@ -118,5 +118,5 @@ tooltip {
 }
 
 tooltip label {
-  color: white;
+  color: @accent;
 }

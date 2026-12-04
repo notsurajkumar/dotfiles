@@ -1,49 +1,44 @@
 #!/bin/bash
 
-dir='/home/rudra/Videos/movies/'
-tmp='/home/rudra/scripts/movies/tmp'
-rud='/home/rudra/scripts/movies/rud'
-nrud='/home/rudra/scripts/movies/nrud'
+dir='/home/rudra/Videos/movies'
 
-rm "$tmp"
-rm "$rud"
-rm "$nrud"
+# extracting all names with directories & extensions
+raw_names=$(find "$dir" -type f \( -iname "*.mkv" -o -iname "*.mp4" -o -iname "*.webm" \))
 
-names=$(find "$dir" -type f \( -name "*.mkv" -o -name "*.mp4" -o -name "*.webp" -o -name "*.avi" -o -name "*.webm" \))
-
-
-echo "$names" > "$tmp"
-
+# removing directories
+names=$(
 while IFS= read -r line; do
-  names=$(echo "$line" | rev | cut -d '/' -f1 | rev >> $rud)
-done < "$tmp"
+  echo "$line" | rev | cut -d '/' -f1 | rev
+done <<< "$raw_names"
+)
 
+# removing extension
+no_ext=$(
 while IFS= read -r line; do
-  names=$(echo "$line" | rev | cut -d '.' -f1 --complement | rev >> $nrud)
-done < "$rud"
+  echo "$line" | rev | cut -d '.' -f1 --complement | rev
+done <<< "$names"
+)
 
-selected=$(cat "$nrud" | rofi -dmenu -theme-str 'listview { columns : 1; }' -theme-str 'element-icon { enabled : false; }' -i -p "Movie  ")
-sfinal=$(grep "$selected" "$rud")
-final=$(find "$dir" -iname "$sfinal")
+# selecting via rofi
+selected=$(echo "$no_ext" | sort | rofi -dmenu -theme-str 'listview { columns : 1; }' -theme-str 'element-icon { enabled : false; }' -i -p "Movie  ")
 
-#echo "$selected"
-#echo "$sfinal"
-#echo "$final"
-
-if [[ -z $final ]]; then
-  exit 
-  rm "$tmp"
-  rm "$rud"
-  rm "$nrud"
+if [[ -z $selected ]]; then
+  exit
 else
-  #mpv "$final" &
-  #vlc "$final" &
-  #set -lx QT_SCALE_FACTOR 1.5; vlc "$final" &
-  #set -lx QT_SCALE_FACTOR 1.5; vlc
-  QT_SCALE_FACTOR=1.5 vlc "$final" & disown
-  echo "QT_SCALE_FACTOR=1.5 vlc \"$final\" & disown"
-fi
 
-rm "$tmp"
-rm "$rud"
-rm "$nrud"
+  # reverse seraching to get extension
+  ext_name=$(grep -w -m 1 "$selected" <<< "$names")
+
+  # reverse seraching to get directory
+  final_dir=$(grep "$ext_name" <<< "$raw_names")
+
+  # launching with vlc/mpv
+  player=$(printf "VLC\nMPV" | rofi -dmenu -theme-str 'listview { columns : 1; }' -theme-str 'element-icon { enabled : false; }' -i -p "Player  ")
+
+  if [[ $player == 'MPV' ]]; then
+    mpv "$final_dir" & disown
+  else
+    QT_SCALE_FACTOR=1.5 vlc "$final_dir" & disown
+  fi
+
+fi

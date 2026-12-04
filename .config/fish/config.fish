@@ -9,7 +9,6 @@ function fish_greeting
 end
 #    # smth smth
 #end
-#set -gx STARSHIP_CONFIG ~/.config/starship/mocha.toml
 set -gx STARSHIP_CONFIG ~/.config/starship/mocha.toml
 starship init fish | source
 
@@ -39,6 +38,8 @@ alias cbl="cliphist list | head -n 1 | cliphist delete"
 alias runit="python main.py"
 alias run="bash compiler"
 alias health="bash /home/rudra/scripts/battery-health/battery-health.sh"
+alias calc="rofi -show calc -modi calc -no-show-match -no-sort"
+alias emoji="rofi -modi emoji -show emoji"
 
 
 alias vpn="protonvpn"

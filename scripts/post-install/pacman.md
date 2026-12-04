@@ -49,3 +49,6 @@ audacious
 kid3-qt
 loupe
 okular
+matugen
+rofi-emoji
+rofi-calc

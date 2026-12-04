@@ -7,3 +7,4 @@ localsend-bin
 arduino-ide-bin
 g4music
 tauon-music-box
+mini-eq

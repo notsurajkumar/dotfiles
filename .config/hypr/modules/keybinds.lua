@@ -52,8 +52,10 @@ hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 -- wallpaper switcher
 hl.bind("SUPER + W", hl.dsp.exec_cmd("bash /home/rudra/scripts/wallpaper_switcher/wallpaper_switcher.sh"))
 
--- rofi launcher
-hl.bind("CTRL + space", hl.dsp.exec_cmd("rofi -show drun"))
+-- rofi launcher and its shortcuts
+hl.bind("CTRL + space", hl.dsp.exec_cmd("rofi -show drun -modi \"drun,calc\" -no-show-match -no-sort"))
+hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
+hl.bind("SUPER + Comma", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 
 -- task manager
 hl.bind("CTRL + SHIFT + escape ", hl.dsp.exec_cmd("kitty btop"))
