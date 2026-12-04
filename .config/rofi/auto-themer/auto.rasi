@@ -1,117 +1,97 @@
 @import "/home/rudra/.config/matugen/output/colors.rasi"
+
 * {
-  font: "Roboto 10";
 
-  bg0    : #ffffff80;
-  bg1    : #ffffffb3; //blur value
-  bg2    : #f7f7f7;
-  bg3    : @accent;
-  fg0    : #1a1a1a;
-  fg1    : #5f5f5f;
-  maccent : @accent;
-  murgent : @urgent;
+    bg0:     @fg;
+    bg1:     #7E7E7E80;
+    bg2:     @accent;
 
-  background-color : transparent;
-  text-color       : @fg0;
+    fg0:     #242424;
+    fg1:     @bg;
+    fg2:     #24242480;
 
-  margin  : 0;
-  padding : 0;
-  spacing : 0;
-}
+    background-color:   transparent;
+    text-color:         @fg0;
 
-element-icon, element-text, scrollbar {
-  cursor: pointer;
+    margin:     0;
+    padding:    0;
+    spacing:    0;
 }
 
 window {
-  location : south;
-  width    : 600px;
-  height   : 600px;
-  y-offset : -4px;
-
-  background-color : @bg1;
-  border-radius    : 8px;
-}
-
-mainbox {
-  padding : 24px;
-  spacing : 24px;
+    background-color:   @bg0;
+    location:       center;
+    width:          640;
+    border-radius:  8;
 }
 
 inputbar {
-  padding          : 8px;
-  spacing          : 4px;
-  children         : [ icon-search, entry ];
-  border           : 0 0 2px 0 solid;
-  border-color     : @accent;
-  border-radius    : 2px;
-  background-color : @bg0;
-}
-
-icon-search, entry, element-icon, element-text {
-  vertical-align: 0.5;
+    font:       "Montserrat 13";
+    padding:    10px 12px;
+    spacing:    10px;
+    children:   [ icon-search, entry ];
 }
 
 icon-search {
-  expand   : false;
-  filename : "search-symbolic";
-  size     : 24px;
+    expand:     false;
+    filename:   "search";
+    size:       16px;
+}
+
+icon-search, entry, element-icon, element-text {
+    vertical-align: 0.5;
 }
 
 entry {
-  font              : "Roboto 12";
-  placeholder       : "Type here to search";
-  placeholder-color : @fg1;
+    font:   inherit;
+
+    placeholder         : "Search...";
+    placeholder-color   : @fg2;
+}
+
+message {
+    border:             2px 0 0;
+    border-color:       @bg1;
+    background-color:   @bg1;
 }
 
 textbox {
-  padding          : 4px 8px;
-  background-color : @bg2;
+    padding:    8px 24px;
 }
 
 listview {
-  columns       : 6;
-  spacing       : 8px;
-  fixed-height  : true;
-  fixed-columns : true;
+    lines:          8;
+    columns:        1;
+
+    dynamic:        false;
+    fixed-height:   true;
+    border:         1px 0 0;
+    border-color:   @bg1;
 }
 
 element {
-  orientation   : vertical;
-  spacing       : 4px;
-  padding       : 8px;
-  border-radius : 2px;
-}
-
-element normal urgent {
-  text-color: @urgent;
+    padding:            8px 16px;
+    spacing:            16px;
+    background-color:   transparent;
 }
 
 element normal active {
-  text-color: @accent;
+    text-color: @bg2;
 }
 
 element alternate active {
-  text-color: @accent;
+    text-color: @bg2;
 }
 
-element selected active {
-  text-color: @accent;
-}
-
-element selected {
-  background-color: @bg3;
-}
-
-element selected urgent {
-  background-color: @urgent;
+element selected normal, element selected active {
+    background-color:   @bg2;
+    text-color:         @fg1;
 }
 
 element-icon {
-  size: 2em;
+    size:   1em;
 }
 
 element-text {
-  text-color       : inherit;
-  horizontal-align : 0.5;
+    text-color: inherit;
 }
