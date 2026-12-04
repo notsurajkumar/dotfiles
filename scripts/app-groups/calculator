@@ -1,0 +1,3 @@
+#!/bin/bash
+
+kitty --class floating-calculator python3 -q
